@@ -245,8 +245,7 @@ public class MainActivity extends AppCompatActivity {
             if (name == null) {
                 name = "Unknown device";
             }
-            deviceNames.add(name + "\n" + device.getAddress());
-        }
+            deviceNames.add(name);        }
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, deviceNames);
         deviceList.setAdapter(adapter);
     }
