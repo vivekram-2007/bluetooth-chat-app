@@ -81,7 +81,7 @@ public class MainActivity extends AppCompatActivity {
             String action = intent.getAction();
             if (BluetoothDevice.ACTION_FOUND.equals(action)) {
                 BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
-                if (device != null && !discoveredDevicesList.contains(device) && isPhoneDevice(device)) {
+                if (device != null && !discoveredDevicesList.contains(device)) {
                     discoveredDevicesList.add(device);
                     refreshDeviceListAdapter();
                 }
@@ -250,9 +250,7 @@ public class MainActivity extends AppCompatActivity {
 
         Set<BluetoothDevice> bondedDevices = bluetoothAdapter.getBondedDevices();
         for (BluetoothDevice device : bondedDevices) {
-            if (isPhoneDevice(device)) {
-                discoveredDevicesList.add(device);
-            }
+            discoveredDevicesList.add(device);
         }
         refreshDeviceListAdapter();
 
