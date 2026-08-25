@@ -319,6 +319,7 @@ public class MainActivity extends AppCompatActivity {
                     statusText.setText("Status: Disconnected");
                     messageArea.append("--- Disconnected ---\n");
                 });
+                break;
             }
         }).start();
     }
