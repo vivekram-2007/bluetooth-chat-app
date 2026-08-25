@@ -56,7 +56,7 @@
         android:id="@+id/deviceListHint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Only phones shown. Close this list to resume listening."
+        android:text="Only phones are shown. Close this list to resume listening."
         android:textSize="12sp"
         android:textColor="#888888"
         android:paddingBottom="6dp"
