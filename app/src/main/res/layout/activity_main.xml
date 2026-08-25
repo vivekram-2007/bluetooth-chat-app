@@ -27,6 +27,8 @@
         android:paddingBottom="12dp" />
 
     <LinearLayout
+
+
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -50,6 +52,15 @@
 
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/deviceListHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Only phones shown. Close this list to resume listening."
+        android:textSize="12sp"
+        android:textColor="#888888"
+        android:paddingBottom="6dp"
+        android:visibility="gone" />
     <ListView
 
         android:id="@+id/deviceList"

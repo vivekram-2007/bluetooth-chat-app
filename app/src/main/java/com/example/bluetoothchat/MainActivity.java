@@ -72,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
 
     private View chatScrollView;
     private View inputRow;
+    private TextView deviceListHint;
 
     private final BroadcastReceiver discoveryReceiver = new BroadcastReceiver() {
         @Override
@@ -102,6 +103,8 @@ public class MainActivity extends AppCompatActivity {
         typingIndicator = findViewById(R.id.typingIndicator);
         chatScrollView = findViewById(R.id.chatScrollView);
         inputRow = findViewById(R.id.inputRow);
+
+        deviceListHint = findViewById(R.id.deviceListHint);
 
         bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
 
@@ -202,6 +205,7 @@ public class MainActivity extends AppCompatActivity {
 
         if (deviceList.getVisibility() == View.VISIBLE) {
             deviceList.setVisibility(View.GONE);
+            deviceListHint.setVisibility(View.GONE);
             chatScrollView.setVisibility(View.VISIBLE);
             typingIndicator.setVisibility(View.VISIBLE);
             inputRow.setVisibility(View.VISIBLE);
@@ -219,6 +223,7 @@ public class MainActivity extends AppCompatActivity {
 
             startDiscoveryAndShowDevices();
             deviceList.setVisibility(View.VISIBLE);
+            deviceListHint.setVisibility(View.VISIBLE);
         }
     }
 
