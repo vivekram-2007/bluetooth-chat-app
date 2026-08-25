@@ -117,6 +117,7 @@ public class MainActivity extends AppCompatActivity {
 
         deviceList.setOnItemClickListener((AdapterView<?> parent, View view, int position, long id) -> {
             deviceList.setVisibility(View.GONE);
+            deviceListHint.setVisibility(View.GONE);
             chatScrollView.setVisibility(View.VISIBLE);
             typingIndicator.setVisibility(View.VISIBLE);
             inputRow.setVisibility(View.VISIBLE);
@@ -314,7 +315,10 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(() -> statusText.setText("Status: Connected"));
                 listenForMessages();
             } catch (IOException e) {
-                runOnUiThread(() -> statusText.setText("Status: Disconnected"));
+                runOnUiThread(() -> {
+                    statusText.setText("Status: Disconnected");
+                    messageArea.append("--- Disconnected ---\n");
+                });
             }
         }).start();
     }
