@@ -73,6 +73,7 @@ public class MainActivity extends AppCompatActivity {
     private View chatScrollView;
     private View inputRow;
     private TextView deviceListHint;
+    private boolean intentionalStop = false;
 
     private final BroadcastReceiver discoveryReceiver = new BroadcastReceiver() {
         @Override
@@ -221,7 +222,7 @@ public class MainActivity extends AppCompatActivity {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
             deviceList.setLayoutParams(params);
-
+            statusText.setText("Status: Searching...");
             startDiscoveryAndShowDevices();
             deviceList.setVisibility(View.VISIBLE);
             deviceListHint.setVisibility(View.VISIBLE);
@@ -315,16 +316,19 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(() -> statusText.setText("Status: Connected"));
                 listenForMessages();
             } catch (IOException e) {
-                runOnUiThread(() -> {
-                    statusText.setText("Status: Disconnected");
-                    messageArea.append("--- Disconnected ---\n");
-                });
-                break;
+                if (!intentionalStop) {
+                    runOnUiThread(() -> {
+                        statusText.setText("Status: Disconnected");
+                        messageArea.append("--- Disconnected ---\n");
+                    });
+                }
+                intentionalStop = false;
             }
         }).start();
     }
 
     private void stopListening() {
+        intentionalStop = true;
         try {
             if (serverSocket != null) {
                 serverSocket.close();
