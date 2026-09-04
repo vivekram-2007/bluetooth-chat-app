@@ -81,9 +81,13 @@ public class MainActivity extends AppCompatActivity {
             String action = intent.getAction();
             if (BluetoothDevice.ACTION_FOUND.equals(action)) {
                 BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
-                if (device != null && !discoveredDevicesList.contains(device)) {
+                if (device != null && !discoveredDevicesList.contains(device) && isPhoneDevice(device)) {
                     discoveredDevicesList.add(device);
                     refreshDeviceListAdapter();
+                }
+            } else if (BluetoothAdapter.ACTION_DISCOVERY_FINISHED.equals(action)) {
+                if (deviceList.getVisibility() == View.VISIBLE) {
+                    bluetoothAdapter.startDiscovery();
                 }
             }
         }
@@ -104,12 +108,13 @@ public class MainActivity extends AppCompatActivity {
         typingIndicator = findViewById(R.id.typingIndicator);
         chatScrollView = findViewById(R.id.chatScrollView);
         inputRow = findViewById(R.id.inputRow);
-
         deviceListHint = findViewById(R.id.deviceListHint);
 
         bluetoothAdapter = BluetoothAdapter.getDefaultAdapter();
 
-        IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_FOUND);
+        IntentFilter filter = new IntentFilter();
+        filter.addAction(BluetoothDevice.ACTION_FOUND);
+        filter.addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED);
         registerReceiver(discoveryReceiver, filter);
 
         requestBluetoothPermissions();
@@ -250,7 +255,9 @@ public class MainActivity extends AppCompatActivity {
 
         Set<BluetoothDevice> bondedDevices = bluetoothAdapter.getBondedDevices();
         for (BluetoothDevice device : bondedDevices) {
-            discoveredDevicesList.add(device);
+            if (isPhoneDevice(device)) {
+                discoveredDevicesList.add(device);
+            }
         }
         refreshDeviceListAdapter();
 

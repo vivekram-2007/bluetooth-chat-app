@@ -27,8 +27,6 @@
         android:paddingBottom="12dp" />
 
     <LinearLayout
-
-
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -61,8 +59,8 @@
         android:textColor="#888888"
         android:paddingBottom="6dp"
         android:visibility="gone" />
-    <ListView
 
+    <ListView
         android:id="@+id/deviceList"
         android:layout_width="match_parent"
         android:layout_height="120dp"
@@ -77,7 +75,6 @@
         android:layout_weight="1"
         android:background="#1E1E1E"
         android:padding="8dp">
-
 
         <TextView
             android:id="@+id/messageArea"
